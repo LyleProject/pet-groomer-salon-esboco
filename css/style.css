@@ -1014,3 +1014,22 @@ html[data-season="natal"] .perks li, html[data-season="ano-novo"] .perks li { ba
   .hero { padding-top: 14px; }
   .hero-in { gap: 14px; }
 }
+
+/* Política de privacidade */
+.legal-page { padding-bottom: 0; background: var(--cream); }
+.legal-top { background: var(--w); border-bottom: 1px solid var(--line); }
+.legal-top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
+.legal { max-width: 760px; padding: 40px 0 56px; }
+.legal h1 { font-size: clamp(2rem, 7vw, 2.8rem); margin-bottom: 6px; }
+.legal h2 { font-size: 1.35rem; margin: 30px 0 8px; }
+.legal p, .legal li { color: var(--txt); }
+.legal ul { padding-left: 1.2em; margin: 8px 0; }
+.legal li { margin-bottom: 6px; }
+.legal-date { color: var(--mut); font-size: .95rem; margin: 0 0 22px; }
+.legal-back { margin-top: 36px; }
+.legal-foot { background: var(--k); color: #bdb9a8; font-size: .85rem; padding: 18px 0; }
+.legal-foot p { margin: 0; }
+.form-privacy { margin: 10px 0 0; font-size: .85rem; color: var(--mut); text-align: center; }
+.form-privacy a { color: var(--k); font-weight: 700; }
+.legal ul { list-style: disc; }
+.nowrap { white-space: nowrap; }
