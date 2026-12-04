@@ -13,3 +13,7 @@
 
 /img/*
   Cache-Control: public, max-age=2592000
+
+# O endereço técnico do Cloudflare não deve aparecer no Google (só o domínio oficial)
+https://petgroomer-7j5.pages.dev/*
+  X-Robots-Tag: noindex
