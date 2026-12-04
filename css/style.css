@@ -839,3 +839,79 @@ h3 { font-weight: 650; letter-spacing: -.01em; }
 @media (max-width: 380px) { .brand-txt strong { font-size: 1.08rem; } }
 .promo .promo-btn { font-family: var(--ff); font-weight: 700; }
 @media (max-width: 959px) { .fest-card { padding-top: 120px; } .bb { width: 22px; } }
+
+/* =====================================================================
+   ÉPOCA NO SITE INTEIRO (guirlandas, neve, detalhes) + ANIMAÇÕES
+   ===================================================================== */
+
+/* Entrada das fotos e cartões, um a um */
+.pop-wait { opacity: 0; transform: translateY(26px) scale(.96); }
+.pop, .curso, .pola { transition: opacity .7s ease, transform .7s cubic-bezier(.16, .8, .24, 1); }
+.mosaic .pop:nth-child(6n+2), .cursos .curso:nth-child(2) { transition-delay: .07s; }
+.mosaic .pop:nth-child(6n+3) { transition-delay: .14s; }
+.mosaic .pop:nth-child(6n+4) { transition-delay: .21s; }
+.mosaic .pop:nth-child(6n+5) { transition-delay: .28s; }
+.mosaic .pop:nth-child(6n) { transition-delay: .35s; }
+.pola.p2 { transition-delay: .12s; } .pola.p3 { transition-delay: .24s; }
+.pola.pop-wait.p1 { transform: rotate(-20deg) translateY(60px); }
+.pola.pop-wait.p2 { transform: rotate(0) translateY(80px) scale(.9); }
+.pola.pop-wait.p3 { transform: rotate(22deg) translateY(60px); }
+
+/* polaroides flutuando de leve */
+@keyframes floaty { 50% { translate: 0 -6px; } }
+.pola { animation: floaty 6s ease-in-out infinite; }
+.pola.p2 { animation-delay: -2s; } .pola.p3 { animation-delay: -4s; }
+
+/* selo "Natal" nas fotos de Natal da galeria */
+.zoom-tag { position: absolute; z-index: 2; top: 10px; left: 10px; background: #A3161E; color: #fff; font-family: var(--ff); font-weight: 700; font-size: .78rem; padding: 4px 10px; border-radius: 999px; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .5); }
+
+/* ---------- NATAL ---------- */
+/* guirlanda de pinheiro com bolinhas na passagem entre as seções */
+html[data-season="natal"] .sec::after,
+html[data-season="natal"] .pack::after,
+html[data-season="natal"] .foot::after {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: -22px; height: 44px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='44' viewBox='0 0 180 44'%3E%3Cpath d='M0 10 Q45 24 90 10 T180 10' fill='none' stroke='%23164d2a' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M0 10 Q45 24 90 10 T180 10' fill='none' stroke='%232E8B4E' stroke-width='5' stroke-dasharray='2 5' stroke-linecap='round'/%3E%3Cpath d='M45 17v8M135 17v6' stroke='%23C9A24A' stroke-width='1.2'/%3E%3Crect x='42' y='23' width='6' height='4' rx='1' fill='%23E9C46A'/%3E%3Ccircle cx='45' cy='33' r='8' fill='%23D7262E'/%3E%3Ccircle cx='42' cy='30' r='2' fill='%23fff' opacity='.55'/%3E%3Crect x='132' y='21' width='6' height='4' rx='1' fill='%23E9C46A'/%3E%3Ccircle cx='135' cy='31' r='7' fill='%23F6D808'/%3E%3Ccircle cx='132' cy='28' r='1.8' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='90' cy='12' r='3' fill='%23fff7c2'/%3E%3Ccircle cx='20' cy='14' r='2.4' fill='%23ff6b6b'/%3E%3Ccircle cx='160' cy='14' r='2.4' fill='%237CE3A1'/%3E%3C/svg%3E") 0 0 / 180px 44px repeat-x;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .18)); }
+html[data-season="natal"] #natal::after { display: none; }
+
+/* gorrinho de Papai Noel no coração acima dos títulos */
+html[data-season="natal"] .sec-head { position: relative; }
+html[data-season="natal"] .sec-head::before { content: ""; position: absolute; left: 50%; top: -15px; width: 30px; height: 26px; margin-left: -6px; transform: rotate(14deg); pointer-events: none; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Cpath d='M12 74C22 40 52 10 96 16 84 30 80 52 84 72z' fill='%23D7262E'/%3E%3Crect x='4' y='66' width='88' height='22' rx='11' fill='%23fff'/%3E%3Ccircle cx='100' cy='17' r='12' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[data-season="natal"] .hb { color: #1F6B3A; }
+html[data-season="natal"] .hb-heart { fill: #D7262E; }
+html[data-season="natal"] .sec-k .hb, html[data-season="natal"] .fest .hb { color: var(--y); }
+
+/* neve nos fundos escuros e no amarelo */
+html[data-season="natal"] .sec-k, html[data-season="natal"] .trust {
+  background-image: radial-gradient(#ffffff30 1.6px, transparent 2.2px), radial-gradient(#ffffff1c 1px, transparent 1.6px);
+  background-size: 40px 40px, 26px 26px; background-position: 0 0, 13px 19px; }
+html[data-season="natal"] .sec-y, html[data-season="natal"] .pack {
+  background-image: radial-gradient(#ffffff8c 1.6px, transparent 2.2px), radial-gradient(#ffffff66 1px, transparent 1.6px);
+  background-size: 40px 40px, 26px 26px; background-position: 0 0, 13px 19px; }
+html[data-season="natal"] .deco { fill: #D7262E; opacity: .12; }
+html[data-season="natal"] .sec-head .kicker, .book-txt .kicker, .pack-txt .kicker { margin-bottom: 14px; }
+.kicker.s-natal { background: #1F6B3A; color: #fff; }
+
+/* ---------- ANO NOVO ---------- */
+html[data-season="ano-novo"] .sec::after,
+html[data-season="ano-novo"] .pack::after,
+html[data-season="ano-novo"] .foot::after {
+  content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: -14px; height: 28px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28'%3E%3Cpath d='M0 12 Q20 2 40 12 T80 12 T120 12 T160 12' fill='none' stroke='%23D4A93E' stroke-width='2.5'/%3E%3Cpath d='M30 20l2 4 4 2-4 2-2 4-2-4-4-2 4-2z' transform='translate(0 -10)' fill='%23F3D27A'/%3E%3Cpath d='M110 18l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z' transform='translate(0 -8)' fill='%23fff4c9'/%3E%3Crect x='64' y='18' width='4' height='7' rx='1' fill='%23F3D27A' transform='rotate(25 66 21)'/%3E%3Crect x='140' y='4' width='3' height='6' rx='1' fill='%23C2922F' transform='rotate(-30 141 7)'/%3E%3C/svg%3E") 0 0 / 160px 28px repeat-x; }
+html[data-season="ano-novo"] #ano-novo::after { display: none; }
+html[data-season="ano-novo"] .hb-heart { fill: #D4A93E; }
+html[data-season="ano-novo"] .sec-k, html[data-season="ano-novo"] .trust {
+  background-image: radial-gradient(#E9C46A33 1.5px, transparent 2.1px); background-size: 34px 34px; }
+.kicker.s-ano { background: #111; color: #F3D27A; }
+html[data-season="ano-novo"] .hero .kicker.s-ano { background: #F3D27A; color: var(--k); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-wait { opacity: 1; transform: none; }
+  .pola { animation: none; }
+}
+
+/* Corrige rolagem para o lado causada pelas curvas entre as seções */
+html, body { overflow-x: clip; }
+main, .foot { overflow-x: clip; }

@@ -63,6 +63,25 @@ $$('.js-wa').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Olá! Vim pelo si
   });
 })();
 
+/* ---------- Fotos e cartões que entram um a um ao rolar ---------- */
+(function () {
+  const els = $$('.pop, .curso, .pola');
+  if (calm || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.remove('pop-wait');
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  els.forEach((el) => {
+    if (el.getBoundingClientRect().top > window.innerHeight * 0.95) { el.classList.add('pop-wait'); io.observe(el); }
+  });
+  /* "Ver mais fotos" mostra as fotos escondidas já prontas */
+  const more = $('#ver-mais');
+  if (more) more.addEventListener('click', () => $$('.m-extra.pop-wait').forEach((el) => { el.classList.remove('pop-wait'); io.unobserve(el); }));
+})();
+
 /* ---------- Contadores (o HTML já traz o número final) ---------- */
 (function () {
   const nums = $$('.count');
