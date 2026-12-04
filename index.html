@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F6D808">
 <meta name="format-detection" content="telephone=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta property="og:type" content="website">
@@ -27,9 +27,10 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-1040.webp 1040w" imagesizes="(min-width: 960px) 440px, 72vw" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-sans.woff2" crossorigin>
+<script src="js/season.js"></script>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <noscript><link rel="stylesheet" href="css/nojs.css"></noscript>
 
@@ -53,7 +54,10 @@
   "hasMap": "https://www.google.com/maps/place/Pet+Groomer+Salon+franco+city/@-23.3230393,-46.7158026,17z",
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "17:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+  ],
+  "specialOpeningHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00", "validFrom": "2026-12-01", "validThrough": "2026-12-31" }
   ]
 }
 </script>
@@ -85,17 +89,32 @@
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- Faixa sazonal: trocar por data comemorativa -->
-<div class="promo">
-  <p>🎄 Dezembro: garanta o banho do seu pet para as festas. <a href="#agendar">Agende já!</a></p>
+<!-- Faixas de época (aparecem sozinhas pela data: ver js/season.js) -->
+<!-- Faixas de época (aparecem sozinhas pela data: ver js/season.js) -->
+<div class="promo promo-natal s-natal">
+  <div class="orns orns-l" aria-hidden="true"><svg class="orn o1" viewBox="0 0 24 44" aria-hidden="true"><path d="M12 0V21" stroke="#F3D27A" stroke-width="1.2"/><rect x="9" y="19" width="6" height="4" rx="1" fill="#E9C46A"/><circle cx="12" cy="33" r="10" fill="#F6D808"/><ellipse cx="8.5" cy="29" rx="2.6" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-35 8.5 29)"/></svg><svg class="orn o2" viewBox="0 0 24 64" aria-hidden="true"><path d="M12 0V41" stroke="#F3D27A" stroke-width="1.2"/><rect x="9" y="39" width="6" height="4" rx="1" fill="#E9C46A"/><circle cx="12" cy="53" r="10" fill="#ffffff"/><ellipse cx="8.5" cy="49" rx="2.6" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-35 8.5 49)"/></svg><svg class="orn o3" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0V13" stroke="#F3D27A" stroke-width="1.2"/><rect x="9" y="11" width="6" height="4" rx="1" fill="#E9C46A"/><circle cx="12" cy="25" r="10" fill="#1F6B3A"/><ellipse cx="8.5" cy="21" rx="2.6" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-35 8.5 21)"/></svg></div>
+  <div class="promo-in">
+    <p class="promo-t">Feliz Natal!</p>
+    <p class="promo-s">Deixe seu pet lindo e cheiroso para as festas. Sábados de dezembro até as 17h.</p>
+    <a class="promo-btn" href="#agendar">Agendar o banho de Natal</a>
+  </div>
+  <div class="orns orns-r" aria-hidden="true"><svg class="orn o3" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 0V13" stroke="#F3D27A" stroke-width="1.2"/><rect x="9" y="11" width="6" height="4" rx="1" fill="#E9C46A"/><circle cx="12" cy="25" r="10" fill="#ffffff"/><ellipse cx="8.5" cy="21" rx="2.6" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-35 8.5 21)"/></svg><svg class="orn o2" viewBox="0 0 24 58" aria-hidden="true"><path d="M12 0V35" stroke="#F3D27A" stroke-width="1.2"/><rect x="9" y="33" width="6" height="4" rx="1" fill="#E9C46A"/><circle cx="12" cy="47" r="10" fill="#F6D808"/><ellipse cx="8.5" cy="43" rx="2.6" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-35 8.5 43)"/></svg><svg class="orn o1" viewBox="0 0 24 42" aria-hidden="true"><path d="M12 0V19" stroke="#F3D27A" stroke-width="1.2"/><rect x="9" y="17" width="6" height="4" rx="1" fill="#E9C46A"/><circle cx="12" cy="31" r="10" fill="#1F6B3A"/><ellipse cx="8.5" cy="27" rx="2.6" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-35 8.5 27)"/></svg></div>
 </div>
-<!-- Fim da faixa sazonal -->
+<div class="promo promo-ano s-ano">
+  <div class="sparks sparks-l" aria-hidden="true"><svg class="spark k1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="spark k2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="spark k3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg></div>
+  <div class="promo-in">
+    <p class="promo-t">Feliz Ano Novo!</p>
+    <p class="promo-s">Últimos horários do ano: comece o Ano Novo com o seu pet cheiroso.</p>
+    <a class="promo-btn" href="#agendar">Agendar agora</a>
+  </div>
+  <div class="sparks sparks-r" aria-hidden="true"><svg class="spark k3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="spark k1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="spark k2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg></div>
+</div>
 
 <header class="top" id="topo">
   <div class="wrap top-in">
     <a class="brand" href="#inicio">
-      <!-- TROCAR pelo arquivo original da logo (pedir ao cliente) -->
-      <picture><source type="image/webp" srcset="img/logo.webp"><img src="img/logo.png" width="160" height="160" alt="" class="brand-logo"></picture>
+      <picture class="s-not-natal"><source type="image/webp" srcset="img/logo.webp 1x, img/logo-2x.webp 2x"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo-2x.png 2x" width="160" height="160" alt="" class="brand-logo"></picture>
+      <picture class="s-natal"><source type="image/webp" srcset="img/logo-natal.webp 1x, img/logo-natal-2x.webp 2x"><img src="img/logo-natal.png" srcset="img/logo-natal.png 1x, img/logo-natal-2x.png 2x" width="160" height="160" alt="" class="brand-logo" loading="lazy"></picture>
       <span class="brand-txt"><span>Pet Groomer Salon</span> <strong>Franco City</strong></span>
     </a>
     <nav class="nav" id="menu" aria-label="Menu principal">
@@ -104,6 +123,7 @@
         <li><a href="#trimming">Trimming</a></li>
         <li><a href="#taxi-dog">Táxi Dog</a></li>
         <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cursos">Cursos</a></li>
         <li><a href="#galeria">Galeria</a></li>
         <li><a href="#avaliacoes">Avaliações</a></li>
         <li><a href="#contato">Contato</a></li>
@@ -120,6 +140,9 @@
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="inicio">
+  <div class="lights s-natal" aria-hidden="true"></div>
+  <div class="snow s-natal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="confetti s-ano" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <svg class="deco deco-1" aria-hidden="true"><use href="#i-paw"/></svg>
   <svg class="deco deco-2" aria-hidden="true"><use href="#i-paw"/></svg>
   <div class="wrap hero-in">
@@ -128,6 +151,8 @@
         <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
         <span><span class="sr">5 estrelas: </span><strong>5,0 no Google</strong> · 255 avaliações</span>
       </a>
+      <p class="kicker s-natal"><span aria-hidden="true">🎄</span> Agenda de Natal aberta</p>
+      <p class="kicker s-ano"><span aria-hidden="true">🥂</span> Últimos horários do ano</p>
       <h1>Seu pet bonito, cheiroso e feliz, nas mãos de quem é <span class="mark">campeão.</span></h1>
       <p class="lead">Banho, tosa da raça e trimming em Franco da Rocha, com Táxi Dog próprio e mais de 20 anos de experiência.</p>
       <div class="hero-btns">
@@ -137,11 +162,16 @@
     </div>
     <div class="hero-art">
       <div class="arch">
-        <picture>
+        <picture class="s-not-natal">
           <source type="image/webp" srcset="img/hero-480.webp 480w, img/hero-720.webp 720w, img/hero-1040.webp 1040w" sizes="(min-width: 960px) 440px, 72vw">
           <img src="img/hero-720.jpg" srcset="img/hero-480.jpg 480w, img/hero-720.jpg 720w, img/hero-1040.jpg 1040w" sizes="(min-width: 960px) 440px, 72vw" width="1040" height="1040" alt="Poodle branco com tosa arredondada na tesoura e gravata laranja, cliente do Pet Groomer Salon" fetchpriority="high" decoding="async">
         </picture>
+        <picture class="s-natal">
+          <source type="image/webp" srcset="img/natal-02-480.webp 480w, img/natal-02-720.webp 720w, img/natal-02-1200.webp 1200w" sizes="(min-width: 960px) 440px, 72vw">
+          <img src="img/natal-02-720.jpg" srcset="img/natal-02-480.jpg 480w, img/natal-02-720.jpg 720w, img/natal-02-1200.jpg 1200w" sizes="(min-width: 960px) 440px, 72vw" width="1200" height="1600" alt="Spitz alemão laranja sorrindo, com gravata de Papai Noel, em cenário de Natal no salão" loading="lazy" decoding="async">
+        </picture>
       </div>
+      <svg class="hat s-natal" viewBox="0 0 120 96" aria-hidden="true"><path d="M12 74C22 40 52 10 96 16 84 30 80 52 84 72z" fill="#D7262E"/><path d="M60 22c14-6 26-7 36-6-6 7-10 14-12 22-8-8-16-13-24-16z" fill="#B01820"/><rect x="4" y="66" width="88" height="22" rx="11" fill="#fff"/><circle cx="100" cy="17" r="12" fill="#fff"/></svg>
       <span class="float f1"><span aria-hidden="true">🚕</span> Táxi Dog</span>
       <span class="float f2"><span aria-hidden="true">✂️</span> Tosa da raça</span>
       <svg class="hero-heart" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C11 21 2 14.5 2 8.2 2 5 4.5 3 7.2 3c2 0 3.7 1 4.8 2.7C13.1 4 14.8 3 16.8 3 19.5 3 22 5 22 8.2 22 14.5 13 21 12 21z"/></svg>
@@ -160,6 +190,53 @@
 </section>
 
 <!-- ===== SERVIÇOS ===== -->
+<!-- ===== BANNER DE NATAL (só aparece na época do Natal) ===== -->
+<section class="sec fest fest-natal s-natal" id="natal" aria-labelledby="natal-t">
+  <div class="wrap">
+    <div class="fest-card reveal">
+      <div class="fest-bb" aria-hidden="true"><svg class="bb b1" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 0V42" stroke="#E9C46A" stroke-width="1.4"/><rect x="11" y="40" width="8" height="5" rx="1.5" fill="#E9C46A"/><circle cx="15" cy="57" r="13" fill="#F6D808"/><path d="M3 57h24" stroke="#fff" stroke-width="1.5" opacity=".35"/><ellipse cx="10" cy="52" rx="3.4" ry="2" fill="#fff" opacity=".55" transform="rotate(-35 10 52)"/></svg><svg class="bb b2" viewBox="0 0 30 110" aria-hidden="true"><path d="M15 0V82" stroke="#E9C46A" stroke-width="1.4"/><rect x="11" y="80" width="8" height="5" rx="1.5" fill="#E9C46A"/><circle cx="15" cy="97" r="13" fill="#D7262E"/><path d="M3 97h24" stroke="#fff" stroke-width="1.5" opacity=".35"/><ellipse cx="10" cy="92" rx="3.4" ry="2" fill="#fff" opacity=".55" transform="rotate(-35 10 92)"/></svg><svg class="bb b3" viewBox="0 0 30 54" aria-hidden="true"><path d="M15 0V26" stroke="#E9C46A" stroke-width="1.4"/><rect x="11" y="24" width="8" height="5" rx="1.5" fill="#E9C46A"/><circle cx="15" cy="41" r="13" fill="#ffffff"/><path d="M3 41h24" stroke="#fff" stroke-width="1.5" opacity=".35"/><ellipse cx="10" cy="36" rx="3.4" ry="2" fill="#fff" opacity=".55" transform="rotate(-35 10 36)"/></svg><svg class="bb b4" viewBox="0 0 30 92" aria-hidden="true"><path d="M15 0V64" stroke="#E9C46A" stroke-width="1.4"/><rect x="11" y="62" width="8" height="5" rx="1.5" fill="#E9C46A"/><circle cx="15" cy="79" r="13" fill="#1F6B3A"/><path d="M3 79h24" stroke="#fff" stroke-width="1.5" opacity=".35"/><ellipse cx="10" cy="74" rx="3.4" ry="2" fill="#fff" opacity=".55" transform="rotate(-35 10 74)"/></svg></div>
+      <svg class="holly h1" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C46 20 26 14 6 22c8 4 10 10 6 16 8-2 14 2 14 10 6-6 14-6 18 0 2-8 8-10 16-8z" fill="#1F6B3A"/><path d="M60 40c14-20 34-26 54-18-8 4-10 10-6 16-8-2-14 2-14 10-6-6-14-6-18 0-2-8-8-10-16-8z" fill="#2E8B4E"/><path d="M60 40C46 20 26 14 6 22M60 40c14-20 34-26 54-18" stroke="#164d2a" stroke-width="1.5" fill="none" opacity=".6"/><circle cx="54" cy="44" r="7" fill="#D7262E"/><circle cx="66" cy="44" r="7" fill="#C01F28"/><circle cx="60" cy="54" r="7" fill="#E23B43"/><circle cx="52" cy="41" r="2" fill="#fff" opacity=".6"/><circle cx="58" cy="51" r="2" fill="#fff" opacity=".6"/></svg><svg class="holly h2" viewBox="0 0 120 80" aria-hidden="true"><path d="M60 40C46 20 26 14 6 22c8 4 10 10 6 16 8-2 14 2 14 10 6-6 14-6 18 0 2-8 8-10 16-8z" fill="#1F6B3A"/><path d="M60 40c14-20 34-26 54-18-8 4-10 10-6 16-8-2-14 2-14 10-6-6-14-6-18 0-2-8-8-10-16-8z" fill="#2E8B4E"/><path d="M60 40C46 20 26 14 6 22M60 40c14-20 34-26 54-18" stroke="#164d2a" stroke-width="1.5" fill="none" opacity=".6"/><circle cx="54" cy="44" r="7" fill="#D7262E"/><circle cx="66" cy="44" r="7" fill="#C01F28"/><circle cx="60" cy="54" r="7" fill="#E23B43"/><circle cx="52" cy="41" r="2" fill="#fff" opacity=".6"/><circle cx="58" cy="51" r="2" fill="#fff" opacity=".6"/></svg>
+      <div class="fest-txt">
+        <p class="fest-pre">Pet Groomer Salon deseja</p>
+        <h2 id="natal-t" class="fest-t">Feliz Natal</h2>
+        <p class="fest-msg">Que o seu Natal seja cheio de amor, lambidas e rabinhos abanando. Deixe seu pet lindo e cheiroso para as festas: em dezembro, atendemos aos sábados até as 17h.</p>
+        <a class="btn btn-y js-wa" data-msg="Olá! Vim pelo site e quero agendar o banho de Natal do meu pet 🎄" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20o%20banho%20de%20Natal%20do%20meu%20pet%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar o banho de Natal</a>
+      </div>
+      <div class="fest-art">
+        <a class="pola p1" href="img/natal-01-1200.jpg" data-webp="img/natal-01-1200.webp" data-lb="natal" data-w="1200" data-h="1600" aria-label="Ampliar foto: Shih tzu branco de laço vermelho e dourado em cenário de Natal"><span class="tape" aria-hidden="true"></span><picture><source type="image/webp" srcset="img/natal-01-480.webp 480w, img/natal-01-720.webp 720w" sizes="(min-width: 960px) 240px, 34vw"><img src="img/natal-01-480.jpg" srcset="img/natal-01-480.jpg 480w, img/natal-01-720.jpg 720w" sizes="(min-width: 960px) 240px, 34vw" width="1200" height="1600" alt="Shih tzu branco de laço vermelho e dourado em cenário de Natal" loading="lazy" decoding="async"></picture></a>
+        <a class="pola p2" href="img/natal-07-1200.jpg" data-webp="img/natal-07-1200.webp" data-lb="natal" data-w="1200" data-h="1600" aria-label="Ampliar foto: Spitz alemão laranja com gravata de Papai Noel em cenário de Natal"><span class="tape" aria-hidden="true"></span><picture><source type="image/webp" srcset="img/natal-07-480.webp 480w, img/natal-07-720.webp 720w" sizes="(min-width: 960px) 240px, 34vw"><img src="img/natal-07-480.jpg" srcset="img/natal-07-480.jpg 480w, img/natal-07-720.jpg 720w" sizes="(min-width: 960px) 240px, 34vw" width="1200" height="1600" alt="Spitz alemão laranja com gravata de Papai Noel em cenário de Natal" loading="lazy" decoding="async"></picture></a>
+        <a class="pola p3" href="img/natal-05-1200.jpg" data-webp="img/natal-05-1200.webp" data-lb="natal" data-w="1200" data-h="1600" aria-label="Ampliar foto: Pequinês caramelo de lacinho vermelho brilhante em cenário de Natal"><span class="tape" aria-hidden="true"></span><picture><source type="image/webp" srcset="img/natal-05-480.webp 480w, img/natal-05-720.webp 720w" sizes="(min-width: 960px) 240px, 34vw"><img src="img/natal-05-480.jpg" srcset="img/natal-05-480.jpg 480w, img/natal-05-720.jpg 720w" sizes="(min-width: 960px) 240px, 34vw" width="1200" height="1600" alt="Pequinês caramelo de lacinho vermelho brilhante em cenário de Natal" loading="lazy" decoding="async"></picture></a>
+      </div>
+    </div>
+    <p class="fest-sub">Mais clientes no clima de Natal <span aria-hidden="true">🎄</span></p>
+    <ul class="fest-grid">
+      <li><a class="zoom" href="img/natal-03-1200.jpg" data-webp="img/natal-03-1200.webp" data-lb="natal" data-w="1200" data-h="1600" aria-label="Ampliar foto: Yorkshire de lacinho laranja dentro de uma guirlanda de Natal"><picture><source type="image/webp" srcset="img/natal-03-480.webp 480w, img/natal-03-720.webp 720w" sizes="(min-width: 1024px) 300px, 31vw"><img src="img/natal-03-480.jpg" srcset="img/natal-03-480.jpg 480w, img/natal-03-720.jpg 720w" sizes="(min-width: 1024px) 300px, 31vw" width="1200" height="1600" alt="Yorkshire de lacinho laranja dentro de uma guirlanda de Natal" loading="lazy" decoding="async"></picture></a></li>
+      <li><a class="zoom" href="img/natal-06-1200.jpg" data-webp="img/natal-06-1200.webp" data-lb="natal" data-w="1200" data-h="1600" aria-label="Ampliar foto: Schnauzer cinza com colar de pérolas vermelhas e pingente de Mamãe Noel"><picture><source type="image/webp" srcset="img/natal-06-480.webp 480w, img/natal-06-720.webp 720w" sizes="(min-width: 1024px) 300px, 31vw"><img src="img/natal-06-480.jpg" srcset="img/natal-06-480.jpg 480w, img/natal-06-720.jpg 720w" sizes="(min-width: 1024px) 300px, 31vw" width="1200" height="1600" alt="Schnauzer cinza com colar de pérolas vermelhas e pingente de Mamãe Noel" loading="lazy" decoding="async"></picture></a></li>
+      <li><a class="zoom" href="img/natal-08-1200.jpg" data-webp="img/natal-08-1200.webp" data-lb="natal" data-w="1200" data-h="1600" aria-label="Ampliar foto: Yorkshire de perfil dentro de uma guirlanda, ao lado do Papai Noel"><picture><source type="image/webp" srcset="img/natal-08-480.webp 480w, img/natal-08-720.webp 720w" sizes="(min-width: 1024px) 300px, 31vw"><img src="img/natal-08-480.jpg" srcset="img/natal-08-480.jpg 480w, img/natal-08-720.jpg 720w" sizes="(min-width: 1024px) 300px, 31vw" width="1200" height="1600" alt="Yorkshire de perfil dentro de uma guirlanda, ao lado do Papai Noel" loading="lazy" decoding="async"></picture></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== BANNER DE ANO NOVO (só aparece de 26 a 31/12) ===== -->
+<section class="sec fest fest-ano s-ano" id="ano-novo" aria-labelledby="ano-t">
+  <div class="wrap">
+    <div class="fest-card reveal">
+      <div class="fest-st" aria-hidden="true"><svg class="st s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="st s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="st s3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="st s4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="st s5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg><svg class="st s6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></svg></div>
+      <div class="fest-txt">
+        <p class="fest-pre">Pet Groomer Salon deseja</p>
+        <h2 id="ano-t" class="fest-t">Feliz Ano Novo</h2>
+        <p class="fest-msg">Obrigado por confiar o seu pet a gente neste ano. Que o próximo venha cheio de saúde, carinho e patinhas felizes! Ainda dá tempo de deixar seu pet cheiroso para a virada.</p>
+        <a class="btn btn-gold js-wa" data-msg="Olá! Vim pelo site e quero agendar um horário antes da virada do ano ✨" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20antes%20da%20virada%20do%20ano%20%E2%9C%A8" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar antes da virada</a>
+      </div>
+      <div class="fest-art">
+        <a class="pola p1" href="img/pet-02-1200.jpg" data-webp="img/pet-02-1200.webp" data-lb="ano" data-w="1200" data-h="1600" aria-label="Ampliar foto: Shih tzu com laço colorido e bandana amarela em frente a balões dourados"><span class="tape" aria-hidden="true"></span><picture><source type="image/webp" srcset="img/pet-02-480.webp 480w, img/pet-02-720.webp 720w" sizes="(min-width: 960px) 240px, 34vw"><img src="img/pet-02-480.jpg" srcset="img/pet-02-480.jpg 480w, img/pet-02-720.jpg 720w" sizes="(min-width: 960px) 240px, 34vw" width="1200" height="1600" alt="Shih tzu com laço colorido e bandana amarela em frente a balões dourados" loading="lazy" decoding="async"></picture></a>
+        <a class="pola p2" href="img/pet-21-1200.jpg" data-webp="img/pet-21-1200.webp" data-lb="ano" data-w="1200" data-h="1600" aria-label="Ampliar foto: Golden retriever com gravata vermelha listrada, sentado e sorrindo"><span class="tape" aria-hidden="true"></span><picture><source type="image/webp" srcset="img/pet-21-480.webp 480w, img/pet-21-720.webp 720w" sizes="(min-width: 960px) 240px, 34vw"><img src="img/pet-21-480.jpg" srcset="img/pet-21-480.jpg 480w, img/pet-21-720.jpg 720w" sizes="(min-width: 960px) 240px, 34vw" width="1200" height="1600" alt="Golden retriever com gravata vermelha listrada, sentado e sorrindo" loading="lazy" decoding="async"></picture></a>
+        <a class="pola p3" href="img/pet-12-1200.jpg" data-webp="img/pet-12-1200.webp" data-lb="ano" data-w="1200" data-h="1600" aria-label="Ampliar foto: Shih tzu de laço colorido sentado ao lado de balões dourados"><span class="tape" aria-hidden="true"></span><picture><source type="image/webp" srcset="img/pet-12-480.webp 480w, img/pet-12-720.webp 720w" sizes="(min-width: 960px) 240px, 34vw"><img src="img/pet-12-480.jpg" srcset="img/pet-12-480.jpg 480w, img/pet-12-720.jpg 720w" sizes="(min-width: 960px) 240px, 34vw" width="1200" height="1600" alt="Shih tzu de laço colorido sentado ao lado de balões dourados" loading="lazy" decoding="async"></picture></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="servicos">
   <div class="wrap">
     <header class="sec-head reveal">
@@ -237,7 +314,7 @@
         <svg class="help-paw" aria-hidden="true"><use href="#i-paw"/></svg>
         <h3>Não sabe qual escolher?</h3>
         <p>Conte como é o seu pet e a equipe indica o melhor serviço.</p>
-        <a class="btn btn-k btn-sm js-wa" data-msg="Olá! Vim pelo site e quero ajuda para escolher o serviço ideal para o meu pet 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20ajuda%20para%20escolher%20o%20servi%C3%A7o%20ideal%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tirar dúvida</a>
+        <a class="btn btn-k btn-sm js-wa" data-msg="Olá! Vim pelo site e quero ajuda para escolher o serviço ideal para o meu pet 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20ajuda%20para%20escolher%20o%20servi%C3%A7o%20ideal%20para%20o%20meu%20pet%20%F0%9F%90%BE" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tirar dúvida</a>
       </li>
     </ul>
     <p class="fine">Valores podem variar conforme o porte e a pelagem. A equipe confirma tudo pelo WhatsApp.</p>
@@ -306,7 +383,7 @@
         <li><span>2</span>A gente busca</li>
         <li><span>3</span>Seu pet volta lindo e cheiroso</li>
       </ol>
-      <a class="btn btn-y js-wa" data-msg="Olá! Quero saber se o Táxi Dog atende o meu endereço." href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Quero%20saber%20se%20o%20T%C3%A1xi%20Dog%20atende%20o%20meu%20endere%C3%A7o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar o Táxi Dog para o meu endereço</a>
+      <a class="btn btn-y js-wa" data-msg="Olá! Quero saber se o Táxi Dog atende o meu endereço." href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Quero%20saber%20se%20o%20T%C3%A1xi%20Dog%20atende%20o%20meu%20endere%C3%A7o." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar o Táxi Dog para o meu endereço</a>
     </div>
   </div>
 </section>
@@ -325,18 +402,43 @@
       <svg class="hb hb-left" aria-hidden="true"><use href="#hb"/></svg>
       <p class="eyebrow">Quem cuida do seu pet</p>
       <h2>Rondinelli e Priscila</h2>
-      <p>O Pet Groomer Salon Franco City é comandado por Rondinelli Carmona e Priscila da Silva, um casal que vive o mundo pet há mais de duas décadas. Já participaram de campeonatos, somam mais de 50 certificados e o Rondinelli tem certificação internacional.</p>
-      <!-- CONFIRMAR números (26/24 anos, 50+ certificados) com o cliente -->
+      <p>O Pet Groomer Salon Franco City é comandado por Rondinelli Carmona e Priscila da Silva, um casal que vive o mundo pet há mais de duas décadas. Já participaram de campeonatos e, juntos, somam mais de 30 certificados, incluindo certificação internacional.</p>
       <dl class="nums">
         <div><dd><span class="count" data-to="26">26</span> <i>anos</i></dd><dt>de experiência do Rondinelli</dt></div>
         <div><dd><span class="count" data-to="24">24</span> <i>anos</i></dd><dt>de experiência da Priscila</dt></div>
-        <div><dd><span class="count" data-to="50">50</span><i>+</i></dd><dt>certificados do casal</dt></div>
+        <div><dd><span class="count" data-to="30">30</span><i>+</i></dd><dt>certificados do casal, com certificação internacional</dt></div>
       </dl>
       <div class="course">
-        <p><strong>Quer aprender a profissão?</strong> O casal também dá cursos de banho e tosa de nível intermediário e avançado.</p>
-        <a class="btn btn-line btn-sm js-wa" data-msg="Olá! Quero saber dos cursos de banho e tosa." href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Quero%20saber%20dos%20cursos%20de%20banho%20e%20tosa." target="_blank" rel="noopener">Saber dos cursos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p><strong>Quer aprender a profissão?</strong> O casal dá cursos de banho e tosa, do básico ao avançado.</p>
+        <a class="btn btn-line btn-sm" href="#cursos">Conhecer os cursos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== CURSOS ===== -->
+<section class="sec sec-k" id="cursos" aria-labelledby="cursos-t">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <svg class="hb" aria-hidden="true"><use href="#hb"/></svg>
+      <h2 id="cursos-t">Cursos de banho e tosa</h2>
+      <p>Aprenda a profissão com quem tem mais de 20 anos de experiência, campeonatos no currículo e mais de 30 certificados, incluindo um internacional.</p>
+    </header>
+    <ul class="cursos reveal">
+      <li class="curso">
+        <span class="curso-tag">Básico</span>
+        <h3>Para começar na profissão</h3>
+        <p>Para quem quer aprender banho e tosa do zero e trabalhar na área.</p>
+        <a class="btn btn-y js-wa" data-msg="Olá! Quero saber do curso básico de banho e tosa." href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Quero%20saber%20do%20curso%20b%C3%A1sico%20de%20banho%20e%20tosa." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero o curso básico</a>
+      </li>
+      <li class="curso">
+        <span class="curso-tag">Avançado</span>
+        <h3>Para se aperfeiçoar</h3>
+        <p>Para quem já trabalha com banho e tosa e quer evoluir na técnica.</p>
+        <a class="btn btn-y js-wa" data-msg="Olá! Quero saber do curso avançado de banho e tosa." href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Quero%20saber%20do%20curso%20avan%C3%A7ado%20de%20banho%20e%20tosa." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero o curso avançado</a>
+      </li>
+    </ul>
+    <p class="cursos-note">Datas, duração e valores das turmas: consulte pelo WhatsApp.</p>
   </div>
 </section>
 
@@ -441,7 +543,7 @@
       <li class="rev"><p class="stars" role="img" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></p><blockquote><p>Meu cachorro Nino ficou super feliz, cheiroso e lindão.</p></blockquote><p class="rev-by"><span class="av" aria-hidden="true">M</span><span><strong>Marcia R.</strong>avaliação no Google</span></p></li>
       <li class="rev"><p class="stars" role="img" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></p><blockquote><p>Ótimo atendimento e muito profissional. Gatinha ficou perfeita.</p></blockquote><p class="rev-by"><span class="av" aria-hidden="true">T</span><span><strong>Tina A.</strong>avaliação no Google</span></p></li>
     </ul>
-    <p class="center"><a class="btn btn-line" href="https://www.google.com/maps/place/Pet+Groomer+Salon+franco+city/@-23.3230393,-46.7158026,17z" target="_blank" rel="noopener"><svg class="g-sm" aria-hidden="true"><use href="#i-google"/></svg>Ver todas as avaliações no Google</a></p>
+    <p class="center"><a class="btn btn-line" href="https://www.google.com/maps/place/Pet+Groomer+Salon+franco+city/@-23.3230393,-46.7158026,17z" target="_blank" rel="noopener noreferrer"><svg class="g-sm" aria-hidden="true"><use href="#i-google"/></svg>Ver todas as avaliações no Google</a></p>
   </div>
 </section>
 
@@ -532,7 +634,7 @@
 
       <p class="form-alert" id="form-alert" role="alert" hidden></p>
       <button class="btn btn-wa btn-full" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
-      <p class="form-ok" id="form-ok" role="status" hidden>Prontinho! O WhatsApp abriu com a sua mensagem. Se não abriu, <a id="form-ok-link" href="#" target="_blank" rel="noopener">toque aqui</a>.</p>
+      <p class="form-ok" id="form-ok" role="status" hidden>Prontinho! O WhatsApp abriu com a sua mensagem. Se não abriu, <a id="form-ok-link" href="#" target="_blank" rel="noopener noreferrer">toque aqui</a>.</p>
       <noscript><p class="form-alert">Para agendar, chame a gente direto no <a href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE">WhatsApp (11) 98480-6753</a>.</p></noscript>
     </form>
   </div>
@@ -564,11 +666,11 @@
       </details>
       <details>
         <summary>Qual é o horário de atendimento?</summary>
-        <p>De segunda a sexta, das 9h às 17h. Aos sábados, das 9h às 14h. Fechamos aos domingos.</p>
+        <p>De segunda a sexta, das 9h às 17h. Aos sábados, das 9h às 15h (em dezembro, até as 17h). Nos feriados, das 9h às 14h, só com horário marcado: confirme pelo WhatsApp, porque pode mudar conforme o feriado. Fechamos aos domingos.</p>
       </details>
       <details>
         <summary>Vocês dão cursos de banho e tosa?</summary>
-        <p>Sim. Rondinelli e Priscila dão cursos de nível intermediário e avançado. Chame no WhatsApp para saber mais.</p>
+        <p>Sim. Rondinelli e Priscila dão cursos de banho e tosa nos níveis básico e avançado. Chame no WhatsApp para saber datas e valores.</p>
       </details>
     </div>
   </div>
@@ -597,8 +699,9 @@
             <h3>Horário</h3>
             <table class="hours">
               <tr><th scope="row">Segunda a sexta</th><td>9h às 17h</td></tr>
-              <tr><th scope="row">Sábado</th><td>9h às 14h</td></tr>
+              <tr><th scope="row">Sábado</th><td><span class="h-dez">9h às 17h</span><span class="h-normal">9h às 15h</span></td></tr>
               <tr><th scope="row">Domingo</th><td>Fechado</td></tr>
+              <tr><th scope="row">Feriados</th><td>9h às 14h<small>com horário marcado</small></td></tr>
             </table>
           </div>
         </div>
@@ -606,16 +709,21 @@
           <span class="info-ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
           <div>
             <h3>WhatsApp</h3>
-            <p><a class="tel js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener">(11) 98480-6753</a></p>
+            <p><a class="tel js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener noreferrer">(11) 98480-6753</a></p>
           </div>
         </div>
         <div class="where-btns">
-          <a class="btn btn-k" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pet+Groomer+Salon+Franco+City%2C+Av.+Washington+Luiz%2C+762%2C+Franco+da+Rocha+-+SP" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
-          <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+          <a class="btn btn-k" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pet+Groomer+Salon+Franco+City%2C+Av.+Washington+Luiz%2C+762%2C+Franco+da+Rocha+-+SP" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
+          <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
         </div>
       </div>
       <div class="map reveal">
-        <iframe title="Mapa: Pet Groomer Salon Franco City, Av. Washington Luiz, 762, Franco da Rocha" src="https://www.google.com/maps?q=Pet+Groomer+Salon+Franco+City%2C+Av.+Washington+Luiz%2C+762%2C+Franco+da+Rocha+-+SP&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-gate">
+          <svg aria-hidden="true"><use href="#i-pin"/></svg>
+          <p><strong>Av. Washington Luiz, 762</strong><br>Jardim Progresso, Franco da Rocha</p>
+          <button type="button" class="btn btn-k js-map" data-src="https://www.google.com/maps?q=Pet+Groomer+Salon+Franco+City%2C+Av.+Washington+Luiz%2C+762%2C+Franco+da+Rocha+-+SP&amp;z=16&amp;output=embed" data-title="Mapa: Pet Groomer Salon Franco City, Av. Washington Luiz, 762, Franco da Rocha">Mostrar mapa</button>
+          <p class="map-note">O mapa é do Google e só carrega se você tocar no botão.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -626,8 +734,8 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <!-- TROCAR pelo arquivo original da logo (pedir ao cliente) -->
-      <picture><source type="image/webp" srcset="img/logo.webp"><img src="img/logo.png" width="160" height="160" alt="Logo do Pet Groomer Salon Franco City" loading="lazy" decoding="async"></picture>
+      <picture class="s-not-natal"><source type="image/webp" srcset="img/logo.webp 1x, img/logo-2x.webp 2x"><img src="img/logo.png" srcset="img/logo.png 1x, img/logo-2x.png 2x" width="160" height="160" alt="Logo do Pet Groomer Salon Franco City" loading="lazy" decoding="async"></picture>
+      <picture class="s-natal"><source type="image/webp" srcset="img/logo-natal.webp 1x, img/logo-natal-2x.webp 2x"><img src="img/logo-natal.png" srcset="img/logo-natal.png 1x, img/logo-natal-2x.png 2x" width="160" height="160" alt="Logo do Pet Groomer Salon Franco City com gorro de Papai Noel" loading="lazy" decoding="async"></picture>
       <p>Banho, tosa da raça e trimming em Franco da Rocha, com Táxi Dog próprio.</p>
     </div>
     <div>
@@ -636,11 +744,11 @@
     </div>
     <div>
       <h2>Horário</h2>
-      <p>Segunda a sexta: 9h às 17h<br>Sábado: 9h às 14h<br>Domingo: fechado</p>
+      <p>Segunda a sexta: 9h às 17h<br>Sábado: <span class="h-dez">9h às 17h</span><span class="h-normal">9h às 15h</span><br>Domingo: fechado<br>Feriados: 9h às 14h, com horário marcado</p>
     </div>
     <div>
       <h2>Fale com a gente</h2>
-      <p><a class="js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener">WhatsApp (11) 98480-6753</a></p>
+      <p><a class="js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener noreferrer">WhatsApp (11) 98480-6753</a></p>
       <!-- CONFIRMAR @ do Instagram: incluir o link aqui só depois de o cliente confirmar o perfil -->
       <p><a href="#agendar">Agendar um horário</a></p>
     </div>
@@ -651,11 +759,11 @@
   </div>
 </footer>
 
-<a class="fab js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener" aria-label="Chamar o salão no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<a class="fab js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener noreferrer" aria-label="Chamar o salão no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <div class="dock">
   <a class="btn btn-y" href="#agendar">Agendar</a>
-  <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn-wa js-wa" data-msg="Olá! Vim pelo site do Pet Groomer Salon 🐾" href="https://wa.me/5511984806753?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Pet%20Groomer%20Salon%20%F0%9F%90%BE" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
 </div>
 
 </body>

@@ -1,0 +1,7 @@
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #FFFBEA; color: #111111; font-family: "Instrument Sans", "Segoe UI", system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+main { max-width: 420px; }
+img { width: 120px; height: auto; margin: 0 auto 16px; display: block; }
+h1 { font-family: "Fraunces", "Segoe UI", system-ui, sans-serif; font-size: 1.8rem; margin: 0 0 8px; }
+p { margin: 0 0 24px; }
+.btn { display: inline-block; background: #111111; color: #F6D808; font-weight: 800; text-decoration: none; padding: 14px 24px; border-radius: 999px; }
+.btn:focus-visible { outline: 3px solid #F6D808; outline-offset: 3px; }

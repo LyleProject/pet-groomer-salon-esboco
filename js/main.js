@@ -178,6 +178,24 @@ $$('.js-wa').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Olá! Vim pelo si
   });
 })();
 
+/* ---------- Mapa: só carrega o Google Maps depois do clique ---------- */
+(function () {
+  const btn = $('.js-map');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const src = btn.dataset.src;
+    if (!/^https:\/\/www\.google\.com\/maps\?/.test(src)) return;
+    const f = document.createElement('iframe');
+    f.title = btn.dataset.title || 'Mapa';
+    f.src = src;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    const gate = btn.closest('.map-gate');
+    gate.replaceWith(f);
+    f.focus();
+  });
+})();
+
 /* ---------- Agendamento ---------- */
 (function () {
   const form = $('#form-agendar');
