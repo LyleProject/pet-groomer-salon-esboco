@@ -9,7 +9,7 @@ const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Todos os botões de WhatsApp usam a constante acima ---------- */
-$$('.js-wa').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Olá! Vim pelo site do Pet Groomer Salon 🐾'); });
+$$('.js-wa').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Olá! Vim pelo site e quero agendar um horário para o meu pet 🐾'); });
 
 /* ---------- Topo e menu do celular ---------- */
 (function () {
@@ -27,7 +27,14 @@ $$('.js-wa').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Olá! Vim pelo si
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); burger.focus(); } });
   document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !e.target.closest('.top')) close(); });
 
-  const onScroll = () => top.classList.toggle('is-stuck', window.scrollY > 40);
+  const bar = $('.progress');
+  const onScroll = () => {
+    top.classList.toggle('is-stuck', window.scrollY > 40);
+    if (bar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+    }
+  };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -298,11 +305,14 @@ $$('.js-wa').forEach((a) => { a.href = waUrl(a.dataset.msg || 'Olá! Vim pelo si
     const dia = clean(f.dia.value);
     const msg = [
       'Olá! Vim pelo site e quero agendar 🐾',
-      'Serviço: ' + f.servico.value,
-      'Pet: ' + clean(f.pet.value) + ' (' + (raca ? raca + ', ' : '') + 'porte ' + porte + ')',
-      'Táxi Dog: ' + (taxi === 'Sim' ? 'sim, ' + clean(f.endereco.value) : 'não'),
-      'Tutor: ' + clean(f.tutor.value),
-      'Melhor dia/período: ' + (dia || 'a combinar'),
+      '',
+      '*Serviço:* ' + f.servico.value,
+      '*Pet:* ' + clean(f.pet.value) + ' (' + (raca ? raca + ', ' : '') + 'porte ' + porte.toLowerCase() + ')',
+      '*Táxi Dog:* ' + (taxi === 'Sim' ? 'sim, buscar em ' + clean(f.endereco.value) : 'não, eu levo o pet'),
+      '*Tutor:* ' + clean(f.tutor.value),
+      '*Melhor dia/período:* ' + (dia || 'a combinar'),
+      '',
+      'Aguardo a confirmação do horário e do valor. Obrigado!',
     ].join('\n');
 
     const url = waUrl(msg);
